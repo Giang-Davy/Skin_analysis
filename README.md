@@ -92,6 +92,9 @@ pytest -q
 python run_all_tests.py
 ```
 
+- GitHub Actions lance les tests sur chaque push et pull request avec une base MySQL temporaire dédiée à la CI ; elle ne se connecte pas à votre base locale.
+- Pour empêcher une fusion lorsque les tests échouent, rendez le contrôle `tests` obligatoire dans les règles de protection de la branche GitHub.
+
 **Développement & contribution**
 
 - Forkez le dépôt et créez une branche dédiée pour vos changements.

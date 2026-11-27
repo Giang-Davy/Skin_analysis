@@ -12,6 +12,27 @@ jobs:
     name: tests
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      MYSQL_HOST: 127.0.0.1
+      MYSQL_USER: skin_analysis_ci
+      MYSQL_PASSWORD: ci-only-password
+      MYSQL_DATABASE: skin_analysis
+      MYSQL_PORT: "3306"
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci-only-root-password
+          MYSQL_DATABASE: skin_analysis
+          MYSQL_USER: skin_analysis_ci
+          MYSQL_PASSWORD: ci-only-password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -24,6 +45,11 @@ jobs:
 
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
+
+      - name: Check MySQL connection and initialize schema
+        run: |
+          python -c "from db.mysql import get_connection; connection = get_connection(); connection.ping(reconnect=False); connection.close()"
+          python -c "from db.db_init import init_db; init_db()"
 
       - name: Run tests
         run: python -m pytest -q
