@@ -18,6 +18,8 @@ jobs:
       MYSQL_PASSWORD: ci-only-password
       MYSQL_DATABASE: skin_analysis
       MYSQL_PORT: "3306"
+      MONGO_URI: mongodb://localhost:27017/
+      MONGO_DB_NAME: skin_analysis_ci
     services:
       mysql:
         image: mysql:8.0
@@ -30,6 +32,15 @@ jobs:
           - 3306:3306
         options: >-
           --health-cmd="mysqladmin ping --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+      mongo:
+        image: mongo:7.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd="mongosh --quiet --eval \"db.adminCommand('ping').ok\""
           --health-interval=10s
           --health-timeout=5s
           --health-retries=10
