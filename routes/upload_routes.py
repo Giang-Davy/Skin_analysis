@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 from flask import Blueprint, request, render_template, session, redirect
-from PIL import Image
 from config import fs, captions_collection, folders_collection
 from db.audit import record_event
 from models.caption_model import load_model, generate_caption

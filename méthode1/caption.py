@@ -21,7 +21,7 @@ def load_model():
 def generate_caption(model, processor, image_path):
     try:
         image = Image.open(image_path).convert("RGB")
-    except:
+    except OSError:
         return "Erreur: Impossible d'ouvrir l'image."
     
     # Prétraitement

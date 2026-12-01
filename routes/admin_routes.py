@@ -1,7 +1,7 @@
 import os
 from functools import wraps
 
-from flask import Blueprint, abort, redirect, render_template, request, session
+from flask import Blueprint, abort, render_template, request, session
 
 from db.mysql import get_connection
 from routes.auth_routes import require_jwt_auth

@@ -3,7 +3,6 @@
 import os
 import torch
 import re
-from PIL import Image
 from transformers import BlipProcessor, BlipForConditionalGeneration
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"

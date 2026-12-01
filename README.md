@@ -92,8 +92,8 @@ pytest -q
 python run_all_tests.py
 ```
 
-- GitHub Actions lance les tests sur chaque push et pull request avec des bases MySQL et MongoDB temporaires dédiées à la CI ; elles ne se connectent pas à vos bases locales.
-- Pour empêcher une fusion lorsque les tests échouent, rendez le contrôle `tests` obligatoire dans les règles de protection de la branche GitHub.
+- GitHub Actions lance les tests sur chaque push et pull request avec des bases MySQL et MongoDB temporaires dédiées à la CI ; elles ne se connectent pas à vos bases locales. Le job `quality` exécute aussi Ruff sur le code Python, et un test d’intégration vérifie l’écriture et la lecture d’un événement dans le vrai MySQL de CI.
+- Pour empêcher une fusion si les tests ou Ruff échouent, rendez les contrôles `tests` et `quality` obligatoires dans les règles de protection de la branche GitHub.
 
 **Développement & contribution**
 
