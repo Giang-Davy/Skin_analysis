@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 import logging
 import os
+from pathlib import Path
+
 from flask import Flask, session
 from routes.upload_routes import upload_bp
 from routes.image_routes import image_bp
@@ -10,7 +12,12 @@ from db.db_init import init_db
 
 logging.basicConfig(level=logging.INFO)
 
-app = Flask(__name__)
+frontend_dir = Path(__file__).resolve().parent.parent / "frontend"
+app = Flask(
+    __name__,
+    template_folder=frontend_dir / "templates",
+    static_folder=frontend_dir / "static",
+)
 init_db()
 app.secret_key = os.environ.get("FLASK_SECRET_KEY") or "change_this_for_prod_a_long_random_secret"
 
