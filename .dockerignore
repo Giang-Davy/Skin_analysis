@@ -1,0 +1,10 @@
+.git
+.github
+**/__pycache__
+**/.pytest_cache
+backend/test
+backend/méthode1
+backend/methode2
+backend/*.pth
+**/*.pth
+!backend/models/checkpoints/epoch_50_partial_vision.pth

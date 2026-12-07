@@ -42,6 +42,8 @@ python backend/app.py
 
 Puis ouvrez `http://127.0.0.1:5000` dans votre navigateur. L'application utilise les templates et fichiers statiques de `frontend/`.
 
+Sous Windows, [backend/app.py](/D:/RNCP6/Skin_analysis/backend/app.py) utilise automatiquement Waitress, un serveur WSGI compatible avec Windows. Gunicorn reste réservé au déploiement Linux ou Docker.
+
 Le journal `/admin/logs` est réservé aux comptes dont le nom figure dans `ADMIN_USERNAMES`. Sous Windows CMD, définissez la liste avant le lancement (plusieurs comptes peuvent être séparés par des virgules) :
 
 ```cmd
@@ -66,6 +68,19 @@ python backend/run_all_tests.py
 ```
 
 GitHub Actions lance les tests sur chaque push et pull request avec des bases MySQL et MongoDB temporaires dédiées à la CI. Le job `quality` exécute aussi Ruff sur le code Python.
+
+## Livraison Docker
+
+Après un push sur `main`, si les tests et Ruff réussissent, GitHub Actions construit l'image et la publie sur GitHub Container Registry (GHCR). Le workflow récupère le checkpoint BLIP utilisé par l'application depuis Git LFS. L'image contient donc un modèle d'environ 900 Mo, en plus de ses dépendances.
+
+L'image est publiée sous `ghcr.io/giang-davy/skin_analysis`, avec les tags `latest` et l'identifiant du commit. Pour la télécharger et la démarrer avec Docker :
+
+```bash
+docker pull ghcr.io/giang-davy/skin_analysis:latest
+docker run --rm -p 5000:5000 ghcr.io/giang-davy/skin_analysis:latest
+```
+
+Le conteneur écoute sur le port 5000. Les fonctions qui utilisent MySQL ou MongoDB nécessitent des bases accessibles et leurs variables de configuration (`MYSQL_HOST`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DATABASE`, `MONGO_URI` et `MONGO_DB_NAME`). La génération de légendes télécharge aussi le modèle de base BLIP de Hugging Face au premier lancement. L'image GHCR est privée par défaut ; pour la rendre téléchargeable publiquement sans authentification, modifiez sa visibilité dans les paramètres du package GitHub.
 
 ## Contribution
 
