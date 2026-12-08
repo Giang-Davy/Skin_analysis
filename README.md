@@ -82,6 +82,31 @@ docker run --rm -p 5000:5000 ghcr.io/giang-davy/skin_analysis:latest
 
 Le conteneur écoute sur le port 5000. Les fonctions qui utilisent MySQL ou MongoDB nécessitent des bases accessibles et leurs variables de configuration (`MYSQL_HOST`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DATABASE`, `MONGO_URI` et `MONGO_DB_NAME`). La génération de légendes télécharge aussi le modèle de base BLIP de Hugging Face au premier lancement. L'image GHCR est privée par défaut ; pour la rendre téléchargeable publiquement sans authentification, modifiez sa visibilité dans les paramètres du package GitHub.
 
+### Démarrer l'application et les deux bases avec Docker Compose
+
+Le fichier `compose.yaml` démarre l'application, MySQL et MongoDB. Les bases utilisent des volumes persistants et leurs ports ne sont publiés que sur la machine locale. Depuis la racine du dépôt, sous PowerShell :
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Modifiez ensuite `.env` et remplacez les mots de passe et clés d'exemple par des valeurs secrètes uniques. Puis lancez :
+
+```powershell
+docker compose up --build -d
+docker compose ps
+```
+
+Ouvrez `http://localhost:5000`. L'application se connecte aux services Docker `mysql` et `mongo` automatiquement. Le port local `3307` permet aux outils MySQL de se connecter à la base, et le port `27018` aux outils MongoDB.
+
+Pour arrêter les conteneurs sans supprimer les données :
+
+```powershell
+docker compose down
+```
+
+Les données persistent dans les volumes Docker. Ne faites `docker compose down -v` que si vous voulez explicitement supprimer les bases et toutes leurs données. Le fichier `.env` contient des secrets : il est exclu de Git et ne doit pas être partagé.
+
 ## Contribution
 
 Forkez le dépôt, créez une branche dédiée et assurez-vous que les tests passent avant de proposer une pull request.
